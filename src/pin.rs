@@ -60,7 +60,7 @@ pub fn open(graphics: &Graphics, image: Image, area: PixelRect) -> Result<()> {
         CreateWindowExW(
             WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_LAYERED,
             w!("oh-snap.pin"),
-            w!("oh-snap pin"),
+            w!("oh-snap 贴图"),
             WS_POPUP,
             left,
             top,

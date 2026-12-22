@@ -485,7 +485,7 @@ impl Editor {
             .as_ref()
             .and_then(|path| path.file_name())
             .map(|name| name.to_string_lossy().to_string())
-            .unwrap_or_else(|| "new snip".into());
+            .unwrap_or_else(|| "新截图".into());
         let marker = if self.dirty { "• " } else { "" };
         unsafe {
             let _ = SetWindowTextW(self.hwnd, &HSTRING::from(format!("{marker}{name} - oh-snap")));
@@ -712,8 +712,8 @@ impl Editor {
             output::copy_to_clipboard(Some(self.hwnd), &image, &png_bytes).map_err(|error| error.to_string())
         });
         self.status = Some(match outcome {
-            Ok(()) => Status::Done("copied".into()),
-            Err(error) => Status::Failed(format!("copy failed: {error}")),
+            Ok(()) => Status::Done("已复制".into()),
+            Err(error) => Status::Failed(format!("复制失败：{error}")),
         });
     }
 
@@ -729,12 +729,12 @@ impl Editor {
         match outcome {
             Ok(path) => {
                 let name = path.file_name().map(|name| name.to_string_lossy().to_string()).unwrap_or_default();
-                self.status = Some(Status::Done(format!("saved {name}")));
+                self.status = Some(Status::Done(format!("已保存 {name}")));
                 self.path = Some(path);
                 self.dirty = false;
                 self.update_title();
             }
-            Err(error) => self.status = Some(Status::Failed(format!("save failed: {error}"))),
+            Err(error) => self.status = Some(Status::Failed(format!("保存失败：{error}"))),
         }
     }
 
@@ -792,11 +792,11 @@ impl Editor {
         self.status = Some(match result {
             Ok(AddonOutput::Text(text)) => {
                 if text.is_empty() {
-                    Status::Failed(format!("{name}: no text found"))
+                    Status::Failed(format!("{name}：未识别到文字"))
                 } else {
                     match output::copy_text_to_clipboard(Some(self.hwnd), &text) {
-                        Ok(()) => Status::Done(format!("{name}: copied {} lines", text.lines().count())),
-                        Err(error) => Status::Failed(format!("{name}: {error}")),
+                        Ok(()) => Status::Done(format!("{name}：已复制 {} 行", text.lines().count())),
+                        Err(error) => Status::Failed(format!("{name}：{error}")),
                     }
                 }
             }
@@ -804,7 +804,7 @@ impl Editor {
                 Ok(image) => {
                     let _ = std::fs::remove_file(&path);
                     self.replace_image(image);
-                    Status::Done(format!("{name}: image updated"))
+                    Status::Done(format!("{name}：图片已更新"))
                 }
                 Err(error) => Status::Failed(format!("{name}: {error}")),
             },
@@ -812,10 +812,10 @@ impl Editor {
                 unsafe {
                     ShellExecuteW(None, w!("open"), &HSTRING::from(url.as_str()), None, None, SW_SHOWNORMAL);
                 }
-                Status::Done(format!("{name}: opened {url}"))
+                Status::Done(format!("{name}：已打开 {url}"))
             }
             Ok(AddonOutput::Message(text)) => Status::Done(format!("{name}: {text}")),
-            Ok(AddonOutput::Nothing) => Status::Done(format!("{name}: done")),
+            Ok(AddonOutput::Nothing) => Status::Done(format!("{name}：完成")),
             Err(error) => Status::Failed(format!("{name}: {error}")),
         });
         self.paint();
@@ -990,9 +990,9 @@ impl Editor {
         // Right side, laid out from the edge inwards.
         let mut right = width - 10.0;
         let actions = [
-            (Control::Save, crate::icons::SAVE, "save"),
-            (Control::Copy, crate::icons::COPY, "copy"),
-            (Control::AddonsMenu, crate::icons::ADD_ONS, "add-ons"),
+            (Control::Save, crate::icons::SAVE, "保存"),
+            (Control::Copy, crate::icons::COPY, "复制"),
+            (Control::AddonsMenu, crate::icons::ADD_ONS, "扩展"),
         ];
         for (control, icon, label) in actions {
             let (label_width, _) = self.graphics().measure(label);
@@ -1087,12 +1087,12 @@ impl Editor {
             top += row_height;
         };
         if self.addons.is_empty() {
-            add_row(Control::OpenAddonsFolder, "no add-ons yet", "drop one in the add-ons folder", controls);
+            add_row(Control::OpenAddonsFolder, "暂无扩展", "将扩展放入扩展文件夹即可使用", controls);
         } else {
             for (index, addon) in self.addons.iter().enumerate() {
                 add_row(Control::RunAddon(index), &addon.name, &addon.description, controls);
             }
-            add_row(Control::OpenAddonsFolder, "open add-ons folder", "add your own: addon.toml + a command", controls);
+            add_row(Control::OpenAddonsFolder, "打开扩展文件夹", "自定义方式：addon.toml + 命令", controls);
         }
     }
 

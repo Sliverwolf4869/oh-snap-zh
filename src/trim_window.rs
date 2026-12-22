@@ -206,7 +206,7 @@ pub fn ask(graphics: &Graphics, recording: &Path) -> std::result::Result<Option<
         CreateWindowExW(
             WS_EX_TOPMOST | WS_EX_TOOLWINDOW,
             w!("oh-snap.trim"),
-            w!("oh-snap trim"),
+            w!("oh-snap 裁剪视频"),
             WS_POPUP,
             work.left + (work.right - work.left - pixel_width) / 2,
             work.top + (work.bottom - work.top - pixel_height) / 2,
@@ -535,8 +535,8 @@ impl TrimWindow {
         let mut right = WIDTH - PADDING;
         let mut buttons = Vec::new();
         for (button, icon, key, name) in [
-            (Button::Cancel, crate::icons::CANCEL, "[esc]", " cancel"),
-            (Button::Keep, crate::icons::SAVE, "[enter]", " save a copy"),
+            (Button::Cancel, crate::icons::CANCEL, "[Esc]", " 取消"),
+            (Button::Keep, crate::icons::SAVE, "[Enter]", " 保存副本"),
         ] {
             let (key_width, _) = graphics.measure(key);
             let (name_width, _) = graphics.measure(name);

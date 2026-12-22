@@ -618,7 +618,7 @@ impl SettingsWindow {
         }
         let spark = D2D_RECT_F { left: PADDING - 8.0, top: 18.0, right: PADDING + 22.0, bottom: 54.0 };
         self.graphics().draw_spark(&target, spark, &self.brushes.accent);
-        self.label(&target, "settings", PADDING + 28.0, 27.0, 400.0, &self.brushes.text);
+        self.label(&target, "设置", PADDING + 28.0, 27.0, 400.0, &self.brushes.text);
 
         let hovered = self.hit_at(self.pointer);
         let column_width = (WIDTH - 2.0 * PADDING - COLUMN_GAP) / 2.0;

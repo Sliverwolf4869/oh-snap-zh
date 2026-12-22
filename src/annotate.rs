@@ -42,13 +42,13 @@ pub enum Tool {
 
 /// Toolbar order, the shortcut key and the `[k]ey` style label.
 pub const TOOLS: [(Tool, u8, &str); 7] = [
-    (Tool::Arrow, b'A', "[a]rrow"),
-    (Tool::Box, b'B', "[b]ox"),
-    (Tool::Pen, b'P', "[p]en"),
-    (Tool::Marker, b'M', "[m]ark"),
-    (Tool::Text, b'T', "[t]ext"),
-    (Tool::Hide, b'H', "[h]ide"),
-    (Tool::Crop, b'C', "[c]rop"),
+    (Tool::Arrow, b'A', "[A] 箭头"),
+    (Tool::Box, b'B', "[B] 方框"),
+    (Tool::Pen, b'P', "[P] 画笔"),
+    (Tool::Marker, b'M', "[M] 荧光笔"),
+    (Tool::Text, b'T', "[T] 文字"),
+    (Tool::Hide, b'H', "[H] 打码"),
+    (Tool::Crop, b'C', "[C] 裁剪"),
 ];
 
 pub const COLORS: [D2D1_COLOR_F; 5] = [
